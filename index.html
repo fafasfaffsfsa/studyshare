@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyShare | Обмен учебными материалами</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: #f1f5f9;
+            color: #0f172a;
+            line-height: 1.5;
+        }
+
+        .header {
+            background: #0f172a;
+            color: white;
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: #3b82f6;
+        }
+
+        .nav a {
+            color: #cbd5e1;
+            text-decoration: none;
+            margin-left: 25px;
+            transition: color 0.2s;
+        }
+
+        .nav a:hover {
+            color: white;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            color: white;
+            padding: 50px 30px;
+            border-radius: 20px;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            color: #94a3b8;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #3b82f6;
+            color: white;
+            padding: 10px 24px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background 0.2s;
+        }
+
+        .btn:hover {
+            background: #2563eb;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #3b82f6;
+            display: inline-block;
+        }
+
+        .materials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .material-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .material-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .material-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .material-meta {
+            font-size: 0.75rem;
+            color: #64748b;
+            margin-bottom: 12px;
+        }
+
+        .material-desc {
+            font-size: 0.85rem;
+            color: #334155;
+            margin-bottom: 15px;
+        }
+
+        .download-btn {
+            background: #e2e8f0;
+            color: #1e293b;
+            padding: 6px 16px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .download-btn:hover {
+            background: #cbd5e1;
+        }
+
+        .upload-form {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            margin: 30px 0;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            font-size: 0.85rem;
+        }
+
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-family: inherit;
+        }
+
+        .submit-btn {
+            background: #10b981;
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .submit-btn:hover {
+            background: #059669;
+        }
+
+        .footer {
+            background: #0f172a;
+            color: #94a3b8;
+            text-align: center;
+            padding: 25px;
+            font-size: 0.75rem;
+            margin-top: 40px;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: 500;
+        }
+
+        .status-new {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        @media (max-width: 768px) {
+            .header-inner {
+                flex-direction: column;
+                text-align: center;
+            }
+            .nav a {
+                margin: 0 10px;
+            }
+            .hero h1 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <div class="header-inner">
+        <div class="logo">Study<span>Share</span></div>
+        <div class="nav">
+            <a href="#">Главная</a>
+            <a href="#">Материалы</a>
+            <a href="#">Загрузить</a>
+            <a href="#">Сообщество</a>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <div class="hero">
+        <h1>Обменивайся учебными материалами</h1>
+        <p>Тысячи конспектов, лабораторных работ и полезных файлов от студентов со всей России</p>
+        <a href="#upload" class="btn">Поделиться материалом</a>
+    </div>
+
+    <div>
+        <h2 class="section-title">Популярные материалы</h2>
+        <div class="materials-grid" id="materialsList">
+            <div style="text-align: center; grid-column: 1/-1; color: #64748b; padding: 40px;">
+                Загрузка материалов...
+            </div>
+        </div>
+    </div>
+
+    <div id="upload">
+        <h2 class="section-title">Загрузить материал</h2>
+        <div class="upload-form">
+            <form id="uploadForm">
+                <div class="form-group">
+                    <label>Название материала</label>
+                    <input type="text" id="materialTitle" placeholder="Например: Конспект по системному анализу" required>
+                </div>
+                <div class="form-group">
+                    <label>Описание</label>
+                    <textarea id="materialDesc" rows="3" placeholder="Краткое описание содержания..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Категория</label>
+                    <select id="materialCategory">
+                        <option value="programming">Программирование</option>
+                        <option value="database">Базы данных</option>
+                        <option value="web">Веб-разработка</option>
+                        <option value="system">Системный анализ</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Автор</label>
+                    <input type="text" id="materialAuthor" placeholder="Ваше имя">
+                </div>
+                <button type="submit" class="submit-btn">Опубликовать материал</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="footer">
+    <p>StudyShare | Проект группы ИСиП24-01</p>
+    <p>Платформа для обмена учебными материалами</p>
+</div>
+
+<script>
+    let materials = [];
+
+    function loadMaterials() {
+        const saved = localStorage.getItem('studyshare_materials');
+        if (saved) {
+            materials = JSON.parse(saved);
+        } else {
+            materials = [
+                {
+                    id: 1,
+                    title: 'Конспект по системному анализу',
+                    description: 'Полный конспект лекций за первый семестр. Включены все основные понятия, определения и примеры.',
+                    category: 'system',
+                    author: 'Засимов А.',
+                    date: '2026-05-15',
+                    downloads: 124
+                },
+                {
+                    id: 2,
+                    title: 'Лабораторные работы по Python',
+                    description: '7 лабораторных работ с решениями. Темы: циклы, функции, ООП, работа с файлами.',
+                    category: 'programming',
+                    author: 'Иванов П.',
+                    date: '2026-05-10',
+                    downloads: 89
+                },
+                {
+                    id: 3,
+                    title: 'Шпаргалка по SQL запросам',
+                    description: 'Основные команды SQL с примерами. Подходит для подготовки к экзамену.',
+                    category: 'database',
+                    author: 'Петрова К.',
+                    date: '2026-05-05',
+                    downloads: 203
+                }
+            ];
+            saveMaterials();
+        }
+        renderMaterials();
+    }
+
+    function saveMaterials() {
+        localStorage.setItem('studyshare_materials', JSON.stringify(materials));
+    }
+
+    function addMaterial(title, description, category, author) {
+        const newMaterial = {
+            id: Date.now(),
+            title: title,
+            description: description,
+            category: category,
+            author: author || 'Аноним',
+            date: new Date().toISOString().split('T')[0],
+            downloads: 0
+        };
+        materials.unshift(newMaterial);
+        saveMaterials();
+        renderMaterials();
+    }
+
+    function downloadMaterial(id) {
+        const material = materials.find(m => m.id == id);
+        if (material) {
+            material.downloads += 1;
+            saveMaterials();
+            renderMaterials();
+            alert('Скачивание: ' + material.title + '\nФайл будет доступен в вашей учетной записи.');
+        }
+    }
+
+    function getCategoryName(cat) {
+        const categories = {
+            'programming': 'Программирование',
+            'database': 'Базы данных',
+            'web': 'Веб-разработка',
+            'system': 'Системный анализ'
+        };
+        return categories[cat] || cat;
+    }
+
+    function renderMaterials() {
+        const container = document.getElementById('materialsList');
+        if (materials.length === 0) {
+            container.innerHTML = '<div style="text-align: center; grid-column: 1/-1; color: #64748b; padding: 40px;">Материалов пока нет. Будьте первым!</div>';
+            return;
+        }
+
+        container.innerHTML = '';
+        materials.forEach(material => {
+            const card = document.createElement('div');
+            card.className = 'material-card';
+            card.innerHTML = `
+                <div class="material-title">${escapeHtml(material.title)}</div>
+                <div class="material-meta">
+                    <span>${material.author}</span> | 
+                    <span>${material.date}</span> | 
+                    <span>${getCategoryName(material.category)}</span> | 
+                    <span>Скачиваний: ${material.downloads}</span>
+                </div>
+                <div class="material-desc">${escapeHtml(material.description)}</div>
+                <a href="#" class="download-btn" onclick="downloadMaterial(${material.id}); return false;">Скачать</a>
+            `;
+            container.appendChild(card);
+        });
+    }
+
+    function escapeHtml(text) {
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+    }
+
+    document.getElementById('uploadForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const title = document.getElementById('materialTitle').value.trim();
+        const description = document.getElementById('materialDesc').value.trim();
+        const category = document.getElementById('materialCategory').value;
+        const author = document.getElementById('materialAuthor').value.trim();
+
+        if (!title) {
+            alert('Введите название материала');
+            return;
+        }
+
+        addMaterial(title, description, category, author);
+        document.getElementById('uploadForm').reset();
+        alert('Материал успешно добавлен!');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    loadMaterials();
+</script>
+</body>
+</html>
